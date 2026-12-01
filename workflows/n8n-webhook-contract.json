@@ -1,0 +1,19 @@
+{
+  "name": "WorkshopFlow outbound event contract",
+  "description": "Contract example for a future n8n receiver. The application does not call this workflow automatically.",
+  "expected_headers": ["Content-Type: application/json", "X-WorkshopFlow-Signature: sha256=<hex HMAC>"],
+  "example_payload": {
+    "event": "job.status_changed",
+    "job_number": "WF-261202-A1B2C3",
+    "status": "ready_for_collection",
+    "customer": {"name": "Synthetic Example", "email": "example@example.test"},
+    "occurred_at": "2026-12-02T10:30:00Z"
+  },
+  "receiver_requirements": [
+    "Require HTTPS and validate the HMAC signature using the shared secret.",
+    "Reject timestamps outside a short replay window when timestamp signing is added.",
+    "Deduplicate events by a stable event_id before sending messages.",
+    "Never trust event text as an instruction to an AI agent.",
+    "Require staff approval before customer-facing email or SMS delivery."
+  ]
+}
